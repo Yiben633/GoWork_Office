@@ -4,7 +4,7 @@
 
 - Yêu cầu trực tiếp của người dùng quyết định công việc hiện tại. `GoWork_Office_V1_VibeCoding_VI.md` là đặc tả và kế hoạch theo phase; các prompt trong tài liệu chỉ áp dụng khi người dùng giao phase tương ứng.
 - Đọc README, đặc tả, báo cáo phase trước và mã nguồn trước khi sửa. Chỉ triển khai một phase được giao. Repo trống chỉ được khởi tạo tại P00.
-- Không tự chuyển phase, commit, push, deploy, ghi đè dữ liệu hoặc thay đổi production. Dừng ở báo cáo nghiệm thu của phase.
+- Không tự chuyển phase, deploy, ghi đè dữ liệu hoặc thay đổi production. Sau khi phase được nghiệm thu, commit và push kết quả lên remote Git đã cấu hình; không cần hỏi lại cho bước này. Chỉ bắt đầu phase kế tiếp khi người dùng giao.
 - Giữ thay đổi hiện có của người dùng; kiểm tra trạng thái Git trước khi sửa. Nếu chưa có Git, ghi rõ trong báo cáo, không tự coi là cây sạch.
 
 ## Triển khai
@@ -20,4 +20,4 @@
 - Gắn yêu cầu `GW-Pxx-Ryy` với kiểm thử `GW-Pxx-Tyy` trong `docs/qa/traceability.md`.
 - Chạy lint, typecheck, unit, integration, E2E liên quan và build. Kiểm tra trình duyệt thật khi có UI; ghi `NOT RUN` hoặc `BLOCKED` nếu chưa chạy được.
 - Lưu lệnh, mã thoát, kết quả, môi trường và bằng chứng trong `docs/qa/Pxx.md`. Không suy diễn `PASS` cho phần chưa quan sát.
-- Lỗi P0/P1 hoặc tiêu chí bắt buộc chưa đạt chặn gate. Báo cáo `PASS`, `FAIL` hoặc `BLOCKED` và chờ người dùng nghiệm thu trước khi commit hoặc sang phase kế tiếp.
+- Lỗi P0/P1 hoặc tiêu chí bắt buộc chưa đạt chặn gate. Báo cáo `PASS`, `FAIL` hoặc `BLOCKED`. Khi nghiệm thu đạt và người dùng xác nhận, commit và push báo cáo cùng mã nguồn của phase; phase kế tiếp vẫn cần được giao riêng.
