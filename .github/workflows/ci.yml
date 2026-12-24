@@ -1,4 +1,4 @@
-name: P00 checks
+name: GoWork checks
 on:
   push:
   pull_request:

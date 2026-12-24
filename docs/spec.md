@@ -6,4 +6,4 @@ V1 là game web 3D multiplayer văn phòng, góc nhìn thứ ba. Người chơi 
 
 Không thuộc V1: kinh tế, tiền tệ, giám sát ngoài game, voice chat, AI NPC, công cụ tự tạo văn phòng, mobile native. Mục tiêu bảo mật gồm quyền theo membership, RLS, Storage riêng tư, không để secret trong client. Mỗi phase P00–P13 cần bằng chứng kiểm thử và nghiệm thu riêng.
 
-P00 chỉ có shell, route, error boundary, kiểm tra cấu hình môi trường, QA và tài liệu. Scene và gameplay bắt đầu từ P01 theo yêu cầu tiếp theo của người dùng.
+P00 có shell, route, error boundary, kiểm tra cấu hình môi trường, QA và tài liệu. P01 có scene văn phòng 3D tĩnh, camera quan sát và HUD vị trí. Hình khối nội thất là placeholder tự dựng, không có avatar/gameplay. P02 mới triển khai avatar và hoạt ảnh khi được giao.

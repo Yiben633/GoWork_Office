@@ -4,7 +4,7 @@
 
 - Frontend: React 19, TypeScript 6, Vite 8, React Router 7, CSS thuần cho shell. npm và lockfile cố định dependency. Lựa chọn phiên bản được kiểm bằng các lệnh QA của P00.
 - Kiểm thử: Vitest cho unit, Vitest + Testing Library cho tích hợp UI, Playwright/Chromium cho E2E. Backend chưa có nên bài test tích hợp P00 chỉ là smoke UI, không xác nhận dữ liệu thật.
-- Các phase sau dự kiến dùng React Three Fiber/Three.js cho scene, Zustand cho client state và Supabase Auth/Postgres/Realtime/Storage. Chưa cài chúng ở P00 vì chưa dùng.
+- P01 đã thêm Three.js 0.180, React Three Fiber 9 và Drei 10 cho scene tĩnh. Chưa dùng Zustand và Supabase Auth/Postgres/Realtime/Storage; các phần đó thuộc phase sau.
 - Feature-based layout: `app`, `features`, `game/scene`, `game/avatar`, `game/navigation`, `shared`, `services`, `tests`. Không tạo UI gameplay khi chưa tới phase.
 
 ## Ranh giới dữ liệu và nguồn sự thật dự kiến
@@ -19,6 +19,12 @@
 | Camera, HUD, panel | Client | Trạng thái cục bộ |
 
 Client không tự nâng quyền, đổi office, chiếm ghế hoặc quyết định vị trí cuối. Chỉ một phiên điều khiển avatar chủ động; chính sách takeover cụ thể chốt ở P04.
+
+## Mặt bằng và camera P01
+
+`src/game/scene/layout.ts` là nguồn cấu hình tập trung cho 1 văn phòng thử nghiệm: bounds, 8 bàn/ghế nhân viên, bàn/ghế giám đốc, ghế tiếp khách, phòng họp, khu nghỉ/ăn uống, nhà vệ sinh, ngoài trời, tường và cửa. Mỗi station có ID, vị trí, hướng, footprint và vùng tiếp cận. Scene render từ dữ liệu này; các cửa mở đủ bề rộng theo kiểm thử đơn vị. Đây chưa phải hệ thống điều hướng hoặc collision cho avatar.
+
+Camera có anchor giám đốc, 8 bàn nhân viên, các khu phụ và toàn cảnh. OrbitControls giới hạn góc/khoảng cách, tắt pan. Góc giám đốc nhìn qua vách kính ra khu nhân viên. Góc toàn cảnh điều chỉnh khoảng cách theo tỉ lệ canvas. Mọi hình học P01 do dự án tự dựng; không có GLB/texture tải từ ngoài. P02 có thể thay placeholder bằng asset có giấy phép rõ ràng.
 
 ## Schema dự kiến (chưa tạo migration)
 

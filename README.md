@@ -1,6 +1,6 @@
 # GoWork Office – Làm việc đi!
 
-Nền tảng P00 cho game văn phòng 3D theo [đặc tả V1](GoWork_Office_V1_VibeCoding_VI.md). Bản này có giao diện tiếng Việt, điều hướng, xử lý lỗi và bộ QA. Chưa có scene 3D, avatar, tài khoản hay multiplayer.
+GoWork Office theo [đặc tả V1](GoWork_Office_V1_VibeCoding_VI.md). P01 đã có scene văn phòng 3D, camera quan sát và HUD tiếng Việt. Chưa có avatar, di chuyển, tài khoản hay multiplayer.
 
 ## Yêu cầu
 
@@ -29,12 +29,18 @@ npm run test:e2e
 npm run build
 ```
 
-`test:integration` hiện kiểm tra tích hợp route, giao diện và cấu hình trong jsdom; chưa có backend để kiểm tra. Playwright tự khởi chạy Vite ở cổng 4173. CI chạy toàn bộ các lệnh trên. Test không kết nối database.
+`test:integration` hiện kiểm tra tích hợp route, giao diện, fallback WebGL và cấu hình trong jsdom; chưa có backend để kiểm tra. Playwright tự khởi chạy Vite ở cổng 4173. CI chạy toàn bộ các lệnh trên. Test không kết nối database.
 
 ## Cấu trúc và quy trình
 
 - `src/app`: route và error boundary; `src/services`: cấu hình dịch vụ.
-- `src/features`, `src/game/scene`, `src/game/avatar`, `src/game/navigation`, `src/shared`: vị trí module dành cho các phase sau; hiện chưa chứa tính năng.
+- `src/game/scene`: dữ liệu mặt bằng, vật thể 3D, camera, HUD và fallback WebGL. Chọn **Góc quan sát** để xem từng khu vực; kéo chuột để xoay, cuộn để thu phóng trong giới hạn. `src/features`, `src/game/avatar`, `src/game/navigation`, `src/shared` dành cho các phase sau.
 - `tests/unit`, `tests/integration`, `tests/e2e`: kiểm thử theo mức.
 - `docs/architecture.md`, `docs/spec.md`: quyết định kỹ thuật và phạm vi; `docs/qa`: bằng chứng QA.
-- `AGENTS.md`: quy ước cho agent. Mỗi lần chỉ thực hiện phase được giao; báo cáo và đợi nghiệm thu trước khi commit hoặc sang phase khác.
+- `AGENTS.md`: quy ước cho agent. Mỗi lần chỉ thực hiện phase được giao; sau nghiệm thu sẽ commit/push theo yêu cầu của người dùng.
+
+## Tài sản P01
+
+Scene hiện dùng hoàn toàn hình khối, vật liệu và màu tự dựng trong mã nguồn, không tải GLB/texture ngoài. Đây là placeholder để đánh giá bố cục; không phải asset nhân vật hoặc nội thất hoàn thiện. Nếu thiết bị thiếu WebGL hoặc mất context, giao diện báo lỗi và có nút thử lại.
+
+Để chụp lại bằng chứng P01 từ bản build: chạy `npm run build`, `npm run preview -- --host 127.0.0.1 --port 4175 --strictPort`, rồi `node scripts/capture-p01.mjs` ở terminal khác. Ảnh lưu tại `docs/qa/evidence/P01/`.

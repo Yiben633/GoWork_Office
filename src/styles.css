@@ -14,4 +14,32 @@ p { line-height: 1.6; }
 .warning { background: #583d20; border: 1px solid #e8b86d; border-radius: .5rem; padding: 1rem; }
 footer { padding: 1.5rem clamp(1rem, 4vw, 4rem); color: #a6bcb7; border-top: 1px solid #33504d; }
 .error { max-width: 44rem; margin: 10vh auto; }
+.main-office { width: 100%; max-width: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; }
+.main-office > .warning { margin: .75rem clamp(1rem, 3vw, 3rem); }
+.office-page { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.office-stage { position: relative; flex: 1; min-height: 600px; overflow: hidden; background: #b8ceca; }
+.canvas-host { position: absolute; inset: 0; }
+.office-stage canvas { display: block; outline: none; }
+.office-hud { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: clamp(1rem, 2vw, 2rem); }
+.hud-intro, .hud-controls { background: rgb(16 33 37 / 88%); border: 1px solid rgb(145 206 189 / 45%); border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 12%); backdrop-filter: blur(10px); }
+.hud-intro { padding: 1rem 1.25rem; max-width: 24rem; }
+.hud-intro h1 { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.2; margin: .4rem 0; }
+.hud-intro p { margin: .2rem 0 0; font-size: .85rem; color: #c5d9d1; }
+.hud-intro a { display: inline-block; margin-top: .4rem; font-size: .82rem; pointer-events: auto; }
+.hud-kicker { color: #7fe7cd; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+.hud-controls { padding: .85rem 1rem; display: flex; flex-direction: column; gap: .45rem; min-width: 13rem; pointer-events: auto; }
+.hud-controls label { font-size: .78rem; color: #a8e4d5; font-weight: 700; }
+.hud-controls select { width: 100%; color: #f4f9f4; background: #254147; border: 1px solid #679b90; border-radius: .45rem; font: inherit; padding: .5rem; cursor: pointer; }
+.hud-controls span, .hud-controls small { font-size: .78rem; color: #d4e1d8; }
+.scene-note { margin: 0; padding: .55rem clamp(1rem, 3vw, 3rem); background: #142c2c; color: #bad1c9; font-size: .78rem; }
+.scene-loading, .scene-fallback { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #113235; }
+.scene-fallback { width: min(90%, 28rem); background: #f4f4ed; border-radius: .75rem; padding: 1.5rem; }
+.scene-fallback h2 { margin: 0; }
+.scene-fallback button { background: #12695c; border: none; border-radius: .4rem; color: white; }
+@media (max-width: 650px) {
+  .office-stage { min-height: 660px; }
+  .office-hud { flex-direction: column; justify-content: space-between; }
+  .hud-intro { max-width: 100%; }
+  .hud-controls { width: 100%; }
+}
 @media (max-width: 500px) { .topbar { flex-wrap: wrap; } }
